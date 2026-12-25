@@ -1,0 +1,46 @@
+name: Build iOS (unsigned IPA)
+
+env:
+  HUSKY: 0
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+
+      # RN 0.74 predates Xcode 16.3+ (fmt/consteval compile errors), so pin 16.2
+      - name: Select Xcode 16.2
+        run: sudo xcode-select -s /Applications/Xcode_16.2.app
+
+      - run: yarn install --frozen-lockfile --ignore-engines
+
+      # Generates ios/ and runs pod install
+      - run: npx expo prebuild --platform ios
+
+      - name: Build Release without signing
+        run: |
+          WS=$(ls -d ios/*.xcworkspace)
+          SCHEME=$(basename "$WS" .xcworkspace)
+          xcodebuild -workspace "$WS" -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/*.app Payload/
+          zip -qr PhotoSwipe.ipa Payload
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhotoSwipe-ipa
+          path: PhotoSwipe.ipa

@@ -2,10 +2,10 @@ import { ConfigContext, ExpoConfig } from "@expo/config";
 
 const makeConfig = ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "Tilap Expo BoilerPlate",
-  description: "Tilap Expo BoilerPlate",
-  slug: "tilap-expo-boilerplate",
-  scheme: "com.tilap.expoboilerplate",
+  name: "PhotoSwipe",
+  description: "Swipe to keep or delete photos",
+  slug: "photo-swipe",
+  scheme: "com.lakshay.photoswipe",
   version: "1.0.0",
   sdkVersion: "51.0.0",
   orientation: "portrait",
@@ -25,7 +25,7 @@ const makeConfig = ({ config }: ConfigContext): ExpoConfig => ({
     backgroundColor: "#36C2D3",
   },
   ios: {
-    bundleIdentifier: "com.tilap.expoboilerplate",
+    bundleIdentifier: "com.lakshay.photoswipe",
     buildNumber: "1.0.0",
     infoPlist: {
       CFBundleAllowMixedLocalizations: true,
@@ -41,15 +41,6 @@ const makeConfig = ({ config }: ConfigContext): ExpoConfig => ({
     },
     package: "com.tilap.expoboilerplate",
     versionCode: 1,
-  },
-  updates: {
-    enabled: true,
-    url: "https://u.expo.dev/xxxx-xxxx-xxxx-xxxx-xxxx",
-  },
-  extra: {
-    eas: {
-      projectId: "xxxx-xxxx-xxxx-xxxx-xxxx",
-    },
   },
   plugins: [
     [
